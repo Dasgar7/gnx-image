@@ -1,0 +1,9 @@
+torch>=2.1
+numpy
+pillow
+safetensors
+datasets>=2.18
+huggingface_hub>=0.23
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2
