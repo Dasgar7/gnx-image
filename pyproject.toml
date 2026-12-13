@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnx-image"
+version = "1.0.0"
+description = "GNX Image 1.0 - a small text-to-image diffusion model trained fully from scratch by Genex"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Genex" }]
+dependencies = [
+    "torch>=2.1",
+    "numpy",
+    "pillow",
+    "safetensors",
+    "huggingface_hub>=0.23",
+]
+
+[project.optional-dependencies]
+data = ["datasets>=2.18"]
+server = ["fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2"]
+
+[project.scripts]
+gnx-train = "gnx_image.train:main"
+
+[tool.setuptools]
+packages = ["gnx_image"]
