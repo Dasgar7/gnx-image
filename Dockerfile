@@ -21,7 +21,7 @@ RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/wh
 
 # Code: our own package, public on Hugging Face.
 RUN curl -fsSL "https://huggingface.co/${HF_WEIGHTS_REPO}/resolve/main/code/gnx-src.tar.gz" -o /tmp/src.tgz \
- && tar xzf /tmp/src.tgz -C /app \
+ && tar xzf /tmp/src.tgz -C /app --no-same-owner \
  && rm /tmp/src.tgz \
  && ls /app
 
